@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G2 | Admin Dashboard</title>
+  <link rel="shortcut icon" href="../assets/img/G2.LogoM.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/game-icon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../assets/img/game-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/brands.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/store.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="icon" type="image/png" href="../assets/profile.png">
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+
+  <nav class="gc-navbar">
+    <div class="gc-nav-main">
+      <div class="gc-nav-brand">
+        <a href="start.html" style="text-decoration:none;color:inherit;display:flex;align-items:center">
+          <img src="../assets/img/G2.LogoM.png" alt="Logo" width="40" height="40" style="object-fit:cover;border-radius:50%" onerror="this.style.display='none'">
+        </a>
+      </div>
+      <button class="gc-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="gc-nav-actions" id="navActions"></div>
+    </div>
+    <div class="gc-nav-right">
+      <div class="gc-nav-end" id="navAuthActions"></div>
+    </div>
+    <div class="collapse gc-mobile-nav" id="mobileNavMenu">
+      <div class="gc-mobile-nav-content">
+        <div class="gc-nav-actions" id="mobileNavActions"></div>
+        <div class="gc-nav-end" id="mobileAuthActions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5 admin-dashboard">
+    <div class="mb-4">
+      <h2 class="text-white fw-bold mb-2"><i class="fa-solid fa-screwdriver-wrench me-2"></i>Admin Dashboard</h2>
+      <p class="dashboard-intro">Overview of key admin metrics, active orders, and account activity. Manage games, orders, top-up requests, and users from a clean, modern dashboard.</p>
+    </div>
+
+    <div class="dashboard-panel p-4 mb-5">
+      <div class="row g-3 mb-3" id="statCards">
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-gamepad"></i></div>
+            <div class="stat-val" id="statGames">—</div>
+            <div class="stat-label">Total Games</div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-val" id="statUsers">—</div>
+            <div class="stat-label">Registered Users</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+            <div class="stat-val" id="statOrders">—</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+            <div class="stat-val" id="statRevenue">—</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Chart -->
+    <div class="gc-form dashboard-panel mb-5" style="padding: 28px;">
+      <h5 class="text-white fw-bold mb-4"><i class="fa-solid fa-chart-line me-2"></i>Monthly Revenue</h5>
+      <canvas id="revenueChart" height="100"></canvas>
+    </div>
+
+    <div class="dashboard-panel p-4">
+      <ul class="nav nav-tabs gc-tabs mb-4" id="adminTabs">
+        <li class="nav-item">
+          <button class="nav-link active" onclick="showTab('orders')"><i class="fa-solid fa-box-open me-2"></i>Orders</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" onclick="showTab('topups')"><i class="fa-solid fa-wallet me-2"></i>Top-ups</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" onclick="showTab('users')"><i class="fa-solid fa-users me-2"></i>Users</button>
+        </li>
+      </ul>
+
+      <!-- Orders Tab -->
+      <div id="tab-orders">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-white mb-0">All Orders</h5>
+          <a href="orders.html" class="btn btn-sm btn-outline-light">Full View</a>
+        </div>
+        <div id="adminOrdersContainer">
+          <div class="text-center text-white py-4"><div class="spinner-border text-light"></div></div>
+        </div>
+      </div>
+
+      <!-- Topups Tab -->
+      <div id="tab-topups" style="display:none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-white mb-0">Top-up Requests</h5>
+        </div>
+        <div class="gc-form p-3 mb-4">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label text-white-50">Status</label>
+              <select id="topupFilterStatus" class="form-select form-select-sm">
+                <option value="">All</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label text-white-50">User</label>
+              <input type="text" id="topupFilterUser" class="form-control form-control-sm" placeholder="Search username/email">
+            </div>
+            <div class="col-md-4">
+              <button class="btn btn-sm gcash-btn w-100" onclick="loadTopups()">Apply</button>
+            </div>
+          </div>
+        </div>
+        <div id="adminTopupsContainer">
+          <div class="text-center text-white py-4"><div class="spinner-border text-light"></div></div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div id="tab-users" style="display:none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="text-white mb-0">All Users</h5>
+        </div>
+        <div id="adminUsersContainer">
+          <div class="text-center text-white py-4"><div class="spinner-border text-light"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal fade" id="orderDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content bg-dark text-white rounded-4 p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Order Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="orderDetailBody"></div>
+        <div class="modal-footer border-0">
+          <label class="text-white me-2">Update Status:</label>
+          <select id="statusSelect" class="form-select form-select-sm w-auto me-2">
+            <option value="pending">Pending</option>
+            <option value="processing">Processing</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button class="btn btn-sm btn-success" onclick="updateOrderStatus()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="adminConfirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content gc-modal-panel">
+        <div class="modal-body">
+          <div class="d-flex align-items-start gap-3">
+            <div class="admin-modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div>
+              <h5 class="mb-2 text-white">Delete this user account?</h5>
+              <p class="mb-0 text-white-50" style="font-size:.92rem;line-height:1.6;">This action removes the account and all associated data. It cannot be undone.</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-danger btn-sm" id="confirmDeleteUserBtn">Delete Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:2147483647">
+    <div id="adminNoticeToast" class="toast align-items-center text-white border-0 admin-toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="adminNoticeToastBody"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .gc-modal-panel {
+      background: rgba(10, 14, 17, 0.96);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      color: #fff;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+    .admin-modal-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(231, 76, 60, 0.14);
+      color: #ff8a80;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .admin-toast {
+      background: rgba(10, 14, 17, 0.96);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+    }
+    .admin-toast.success { border-color: rgba(40, 168, 101, 0.35); }
+    .admin-toast.error { border-color: rgba(231, 76, 60, 0.35); }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/auth_ui.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

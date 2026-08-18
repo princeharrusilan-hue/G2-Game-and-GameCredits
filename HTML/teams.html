@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>G2 | Teams</title>
+  <link rel="shortcut icon" href="../assets/img/G2.LogoM.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/game-icon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../assets/img/game-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="../assets/css/store.css" />
+  <link rel="icon" type="image/png" href="../assets/profile.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090913;
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-top: 92px;
+      padding-bottom: 0;
+    }
+    .team-wrapper {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+      background: radial-gradient(circle at top, rgba(163,255,18,0.08), transparent 40%);
+      flex: 1;
+    }
+    .header-section { text-align:center; margin:20px 0 36px; }
+    .headertext1 {
+      font-size: clamp(2.8rem,5vw,4.5rem);
+      font-weight:900; color:#fff; margin-bottom:8px;
+      letter-spacing:-0.04em; text-shadow:0 0 20px rgba(163,255,18,0.12);
+    }
+    .team-subtext { font-size:1rem; font-weight:300; color:#c2c5d2; max-width:740px; margin:0 auto; line-height:1.7; }
+    .profile-container { display:flex; flex-direction:column; align-items:center; gap:40px; margin-top:12px; }
+    .team-row { display:flex; flex-wrap:wrap; justify-content:center; gap:24px; }
+
+    /* ─── Card ─── */
+    .card {
+      position:relative; width:280px; height:280px;
+      background:linear-gradient(145deg,rgba(12,14,20,0.98),rgba(22,28,37,0.95));
+      border-radius:30px; border:1px solid rgba(163,255,18,0.16);
+      overflow:hidden; display:flex; align-items:center; justify-content:center;
+      transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+      cursor:pointer; box-shadow:0 18px 70px rgba(0,0,0,0.2);
+      text-decoration:none; color:inherit;
+    }
+    .card:hover { transform:scale(1.03); border-color:rgba(163,255,18,0.55); box-shadow:0 16px 46px rgba(163,255,18,0.15); }
+    .card img {
+      width:100%; height:110%; object-fit:cover; position:relative; top:10px;
+      filter:grayscale(100%) contrast(0.9); border-radius:20px;
+      transition:filter .25s,transform .25s;
+    }
+    .card:hover img { filter:grayscale(0%); transform:scale(1.03); }
+    .card .info {
+      position:absolute; bottom:-84px; left:0; width:100%;
+      background:rgba(10,11,26,0.95); border-radius:20px;
+      padding:16px 14px 20px;
+      transition:bottom .3s cubic-bezier(.2,.9,.3,1);
+      border-top:1px solid rgba(255,255,255,0.05);
+      text-align:center;
+    }
+    .card:hover .info { bottom:0; }
+    .card .title {
+      font-size:.85rem; font-weight:700; color:#a3ff12;
+      letter-spacing:.3px; margin-bottom:6px; text-transform:uppercase;
+      display:block;
+    }
+    .card .name {
+      font-size:1.05rem; font-weight:800; margin:0;
+      color:#f5f5f5; line-height:1.2; display:block;
+    }
+
+    @media (max-width:720px) { .card { width:240px; height:240px; } .headertext1 { font-size:3rem; } }
+    @media (max-width:540px) { .card { width:100%; max-width:320px; height:auto; } .card img { height:260px; } .headertext1 { font-size:2.4rem; } }
+
+    /* ─── Modal ─── */
+    .team-modal .modal-content {
+      background:linear-gradient(145deg,#0e1018,#1a1f2a);
+      border:1px solid rgba(163,255,18,0.2); border-radius:24px; color:#fff;
+    }
+    .team-modal .modal-header { border-bottom:1px solid rgba(255,255,255,0.06); padding:20px 28px; }
+    .team-modal .modal-title { font-weight:800; font-size:1.4rem; }
+    .team-modal .modal-body { padding:28px; display:flex; align-items:stretch; }
+    .modal-profile-layout {
+      display:flex; gap:28px; flex-wrap:wrap; width:100%;
+      align-items:stretch;
+    }
+    .modal-profile-left {
+      flex:0 0 auto; text-align:center; display:flex; flex-direction:column;
+      align-items:center; justify-content:flex-start;
+    }
+    .modal-profile-left .profile-avatar {
+      width:140px; height:140px; border-radius:50%; object-fit:cover;
+      border:3px solid #a3ff12; box-shadow:0 0 30px rgba(163,255,18,0.15);
+      margin-bottom:12px;
+    }
+    .modal-profile-left .role-badge {
+      display:inline-block; background:rgba(163,255,18,0.12); color:#a3ff12;
+      font-size:.7rem; font-weight:700; padding:4px 14px; border-radius:50px;
+      border:1px solid rgba(163,255,18,0.2); text-transform:uppercase; letter-spacing:.5px;
+    }
+    .modal-profile-right {
+      flex:1; min-width:200px; display:flex; flex-direction:column;
+      justify-content:flex-start;
+    }
+    .modal-profile-right .member-name {
+      font-size:1.4rem; font-weight:800; color:#fff; margin:0 0 4px 0;
+    }
+    .modal-profile-right .bio {
+      color:rgba(255,255,255,0.7); font-size:.95rem; line-height:1.7; margin-bottom:16px;
+      text-align: justify;
+    }
+    .modal-profile-right .section-label {
+      display:block; color:rgba(255,255,255,0.5); font-size:.7rem; text-transform:uppercase;
+      letter-spacing:.5px; margin-bottom:4px; font-weight:600;
+    }
+    .modal-profile-right .skill-tag,
+    .modal-profile-right .software-tag {
+      display:inline-block; background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08); padding:4px 14px; border-radius:50px;
+      font-size:.75rem; color:rgba(255,255,255,0.7); margin:0 6px 8px 0;
+    }
+    .modal-profile-right .software-tag i,
+    .modal-profile-right .software-tag i::before {
+      margin-right:6px;
+      color:#7dff00 !important;
+      font-size:0.95rem;
+    }
+    .modal-profile-right .social-link,
+    .modal-profile-right .social-text {
+      display:inline-flex; align-items:center; gap:8px;
+      color:rgba(255,255,255,0.6); text-decoration:none; font-size:.85rem;
+      padding:6px 14px; border-radius:8px; background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06); margin:0 6px 8px 0;
+    }
+    .modal-profile-right .social-link:hover {
+      background:rgba(163,255,18,0.1); border-color:rgba(163,255,18,0.2); color:#a3ff12;
+    }
+    .modal-profile-right .social-text {
+      cursor:default;
+    }
+    .modal-profile-right .social-wrapper,
+    .modal-profile-right .skill-wrapper,
+    .modal-profile-right .software-wrapper { margin-bottom:14px; }
+
+    .team-modal .modal-footer { border-top:1px solid rgba(255,255,255,0.06); padding:16px 28px; }
+
+    @media (max-width:576px) {
+      .modal-profile-layout { flex-direction:column; align-items:center; }
+      .modal-profile-left .profile-avatar { width:110px; height:110px; }
+      .modal-profile-right { text-align:center; }
+      .modal-profile-right .social-wrapper,
+      .modal-profile-right .skill-wrapper,
+      .modal-profile-right .software-wrapper { text-align:center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+
+  <!-- ─── NAVBAR ────────────────────────────────────────────── -->
+  <nav class="gc-navbar">
+    <div class="gc-nav-main">
+      <div class="gc-nav-brand">
+        <a href="start.html" style="text-decoration:none;color:inherit;display:flex;align-items:center">
+          <img src="../assets/img/G2.LogoM.png" alt="Logo" width="40" height="40" style="object-fit:cover;border-radius:50%" onerror="this.style.display='none'">
+        </a>
+      </div>
+      <button class="gc-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="gc-nav-actions" id="navActions"></div>
+    </div>
+    <div class="gc-nav-right">
+      <div class="gc-nav-end" id="navAuthActions"></div>
+    </div>
+    <div class="collapse gc-mobile-nav" id="mobileNavMenu">
+      <div class="gc-mobile-nav-content">
+        <div class="gc-nav-actions" id="mobileNavActions"></div>
+        <div class="gc-nav-end" id="mobileAuthActions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── MAIN CONTENT ───────────────────────────────────────── -->
+  <div class="team-wrapper">
+    <div class="header-section">
+      <h1 class="headertext1">Meet Our Team</h1>
+      <p class="team-subtext">A passionate team of developers, analysts, and IT experts ready to bring your ideas to life.</p>
+    </div>
+    <div class="profile-container">
+      <div class="team-row" id="teamGrid"></div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL ────────────────────────────────────────────────── -->
+  <div class="modal fade team-modal" id="teamModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Team Profile</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────── -->
+  <footer class="gc-footer">
+    <div class="container py-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-3 col-md-6">
+          <a href="#" class="gc-footer-brand"><span class="gc-footer-logo"><img src="../assets/img/G2.LogoM.png" alt="G2" width="55px"></span> </a>
+          <p class="gc-footer-text">Fast, secure, and reliable game top-ups. Recharge your account anytime with trusted payment options and instant credit delivery.</p>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="gc-footer-title">Call us</h6><a href="#" class="gc-footer-link">+1 (555) 012-3456</a>
+          <h6 class="gc-footer-title mt-3">Mail us</h6><a href="#" class="gc-footer-link">support@g2.com</a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="gc-footer-title">Socials</h6>
+          <div class="gc-footer-links gc-footer-socials">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24"><path d="M13.5 22v-9h3l.4-3.5h-3.4V3.9c0-1 .3-1.7 1.7-1.7H18V.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V9.5H8.2V13h3.4v9h2Z" fill="currentColor"/></svg><span>Facebook</span>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.4 22h-6.2l-4.8-6.2L6.7 22H3.6l7.2-8.3L.6 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.2L6.2 4H4.9l13 16Z" fill="currentColor"/></svg><span>Twitter</span>
+            </a>
+            <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24"><path d="M5.7 2 3 4.7v14.6h4.8v2.3l2.7-2.3h4.3l5.8-5.8V2H5.7Zm13.2 9.5-3.2 3.2H12l-2.8 2.4v-2.4H6.8V3.9h12.1v7.6Zm-3.2-3.8h-1.4v4.3h1.4V7.7Zm-3.8 0H10.5v4.3h1.4V7.7Z" fill="currentColor"/></svg><span>Twitch</span>
+            </a>
+            <a href="https://discordapp.com/" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24"><path d="M19.7 5.2A17.9 17.9 0 0 0 15.6 3.8l-.2.4a16.3 16.3 0 0 1 4.3 2.1 15.7 15.7 0 0 0-8.9-.1A16.1 16.1 0 0 0 8.6 4.2l-.2-.4a17.9 17.9 0 0 0-4.1 1.4C2 8.3 1.2 11.4 1.5 14.4a17.8 17.8 0 0 0 5.4 2.8l.5-.8a14.2 14.2 0 0 1-2.5-1.2l.2-.1c.2 0 .3 0 .5.1 4.2 1.9 8.7 1.9 12.8 0 .2-.1.3-.1.5-.1l.2.1a14.2 14.2 0 0 1-2.5 1.2l.5.8a17.8 17.8 0 0 0 5.4-2.8c.4-3.1-.3-6.2-2.2-9.2ZM8.8 13.3c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z" fill="currentColor"/></svg><span>Discord</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="gc-footer-title">Quick links</h6>
+          <div class="gc-footer-links">
+            <a href="index.html" class="gc-footer-link">Home</a>
+            <a href="teams.html" class="gc-footer-link">Teams</a>
+            <a href="reviews.html" class="gc-footer-link">Reviews</a>
+            <a href="how-it-works.html" class="gc-footer-link">How It Works</a>
+            <a href="affiliate.html" class="gc-footer-link">Affiliate</a>
+          </div>
+        </div>
+      </div>
+      <div class="gc-footer-bottom"><span>© 2026 G2. All rights reserved.</span></div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/auth_ui.js"></script>
+  <script>
+    // ════════════════════════════════════════════════════════════════
+    //  📝  EDIT YOUR TEAM MEMBERS HERE
+    //  ──────────────────────────────────────────────────────────────
+    //  For each member, change:
+    //    • name   → full name
+    //    • role   → job title
+    //    • bio    → description
+    //    • skills → array of strings
+    //    • software → array of { name, icon }
+    //    • socials → array of { platform, url, icon }
+    //        Order: Facebook (clickable), Instagram (clickable), Phone (plain text)
+    //        For phone, use platform: "+639123456789" and icon: "fa-phone"
+    //        (url is ignored for phone)
+    //    • image  → path to profile picture
+    // ════════════════════════════════════════════════════════════════
+
+    const teamMembers = [
+      // ─── Member 1 ──────────────────────────────────────────────
+      {
+        name: "Jasrie Louise Abu",
+        role: "Frontend Developer",
+        bio: "Hello! I'm Jasrie Louise Abu, an aspiring Frontend Developer passionate about creating responsive and interactive web applications. I enjoy transforming ideas into clean, user-friendly interfaces while continuously learning new technologies to improve my skills and deliver better digital experiences.",
+        skills: ["HTML", "CSS", "JavaScript", "Responsive UI", "Bootstrap"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/dianne.abu72", icon: "fa-facebook" },          
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.Abu.png"
+      },
+      // ─── Member 2 ──────────────────────────────────────────────
+      {
+        name: "Jazztine Beron",
+        role: "Quality Assurance (QA)",
+        bio: "Hello! I'm Jazztine Beron, an aspiring Quality Assurance Tester dedicated to ensuring websites are reliable and user-friendly. I enjoy identifying issues, improving system quality, and making sure every feature performs as expected through careful testing and attention to detail.",
+        skills: ["Manual Testing", "Bug Reporting", "Regression Testing", "UI Validation", "Quality Assurance"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/yyzaajj", icon: "fa-facebook" },
+          { platform: "Instagram", url: "#", icon: "fa-instagram" },
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.Beron.png"
+      },
+      // ─── Member 3 ──────────────────────────────────────────────
+      {
+        name: "Klarrizze De Vera",
+        role: "Backend Developer",
+        bio: "Hello! I'm Klarrizze De Vera, an aspiring Backend Developer passionate about building secure and efficient web systems. I enjoy solving complex problems, managing databases, and developing server-side solutions that keep applications running smoothly.",
+        skills: ["PHP", "MySQL", "REST APIs", "Database Design", "Server Logic"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/klarizze.devera", icon: "fa-facebook" },
+          { platform: "Instagram", url: "#", icon: "fa-instagram" },
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.DeVera.png"
+      },
+      // ─── Member 4 ──────────────────────────────────────────────
+      {
+        name: "Seanise Mandy Guinday",
+        role: "Backend Developer",
+        bio: "Hello! I'm Seanise Mandy Guinday, an aspiring Backend Developer who enjoys developing the core functionality of web applications. I strive to build reliable systems, optimize performance, and continuously expand my knowledge in modern web development technologies.",
+        skills: ["PHP", "MySQL", "Authentication", "Backend Logic", "API Integration"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/seanisemandyyy#", icon: "fa-facebook" },
+          { platform: "Instagram", url: "#", icon: "fa-instagram" },
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.Guinday.png"
+      },
+      // ─── Member 5 ──────────────────────────────────────────────
+      {
+        name: "Iya Nichole Nicdao",
+        role: "UI/UX Designer",
+        bio: "Hello! I'm Iya Nichole Nicdao, an aspiring UI/UX Designer who enjoys creating visually appealing and intuitive digital experiences. I love combining creativity with functionality to design interfaces that are both attractive and easy for users to navigate.",
+        skills: ["UI Design", "Wireframing", "Prototyping", "User Research", "Visual Design"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/nichlexei#", icon: "fa-facebook" },
+          { platform: "Instagram", url: "#", icon: "fa-instagram" },
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.Nicdao.png"
+      },
+      // ─── Member 6 ──────────────────────────────────────────────
+      {
+        name: "Daniel Racal",
+        role: "Full-Stack Developer",
+        bio: "Hello! I'm Daniel Racal, an aspiring Full-Stack Developer passionate about building complete web solutions. I enjoy working on both the frontend and backend, learning new technologies, and creating applications that are efficient, functional, and user-centered.",
+        skills: ["Full-Stack Development", "PHP", "JavaScript", "MySQL", "Problem Solving"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/daniel.sarabiaracal.3", icon: "fa-facebook" },
+          { platform: "Instagram", url: "#", icon: "fa-instagram" },
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.Racal.png"
+      },
+      // ─── Member 7 ──────────────────────────────────────────────
+      {
+        name: "Prince Harry Silan",
+        role: "Full-Stack Developer",
+        bio: "Hello! I'm Prince Harry Silan, an aspiring Full-Stack Developer who enjoys turning ideas into functional web applications. I am passionate about continuous learning, solving programming challenges, and developing modern websites that provide seamless user experiences.",
+        skills: ["Full-Stack Development", "PHP", "JavaScript", "API Integration", "Debugging"],
+        software: [
+          { name: "PHP", icon: "fa-brands fa-php" },
+          { name: "CSS", icon: "fa-brands fa-css3-alt" },
+          { name: "JavaScript", icon: "fa-brands fa-js" },
+          { name: "HTML", icon: "fa-brands fa-html5" },
+          { name: "MySQL", icon: "fa-solid fa-database" }
+        ],
+        socials: [
+          { platform: "Facebook", url: "https://www.facebook.com/Princeee.Harry.06", icon: "fa-facebook" },
+          { platform: "Instagram", url: "#", icon: "fa-instagram" },
+          { platform: "+639123456789", url: "#", icon: "fa-phone" }
+        ],
+        image: "../assets/img/TeamPFP.Silan.png"
+      }
+    ];
+
+    // ─── Render Cards ────────────────────────────────────────────
+    const grid = document.getElementById('teamGrid');
+    teamMembers.forEach((member, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('data-bs-toggle', 'modal');
+      card.setAttribute('data-bs-target', '#teamModal');
+      card.setAttribute('data-member-index', index);
+      card.innerHTML = `
+        <img src="${member.image}" alt="${member.name}" onerror="this.src='../assets/profile.png'">
+        <div class="info">
+          <span class="title">${member.role}</span>
+          <span class="name">${member.name}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // ─── Modal Population ────────────────────────────────────────
+    const modal = document.getElementById('teamModal');
+    modal.addEventListener('show.bs.modal', function (event) {
+      const card = event.relatedTarget;
+      const idx = parseInt(card.getAttribute('data-member-index'));
+      const m = teamMembers[idx];
+      if (!m) return;
+
+      const body = document.getElementById('modalBody');
+
+      // Build socials: phone (fa-phone) becomes plain text, others clickable
+      const socialHtml = m.socials.map(s => {
+        if (s.icon === 'fa-phone') {
+          return `<span class="social-text"><i class="fas fa-phone"></i> ${s.platform}</span>`;
+        } else {
+          return `<a href="${s.url}" target="_blank" class="social-link"><i class="fab ${s.icon}"></i> ${s.platform}</a>`;
+        }
+      }).join('');
+
+      const softwareHtml = m.software.map(sw =>
+        `<span class="software-tag"><i class="${sw.icon}"></i> ${sw.name}</span>`
+      ).join('');
+      const skillHtml = m.skills.map(skill =>
+        `<span class="skill-tag">${skill}</span>`
+      ).join('');
+
+      body.innerHTML = `
+        <div class="modal-profile-layout">
+          <div class="modal-profile-left">
+            <img src="${m.image}" alt="Profile" class="profile-avatar" onerror="this.src='../assets/profile.png'">
+            <div class="role-badge">${m.role}</div>
+          </div>
+          <div class="modal-profile-right">
+            <h3 class="member-name">${m.name}</h3>
+            <div class="bio" style="text-indent: 2rem;">${m.bio}</div>
+            <div class="skill-wrapper">
+              <span class="section-label">Skills</span>
+              ${skillHtml}
+            </div>
+            <div class="software-wrapper">
+              <span class="section-label">Software</span>
+              ${softwareHtml}
+            </div>
+            <div class="social-wrapper">
+              <span class="section-label">Socials</span>
+              ${socialHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G2 | My Profile</title>
+  <link rel="shortcut icon" href="../assets/img/G2.LogoM.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/game-icon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../assets/img/game-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/brands.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/store.css">
+  <link rel="stylesheet" href="../assets/css/profile.css">
+  <link rel="icon" type="image/png" href="../assets/profile.png">
+  <style>
+    .password-input-wrap {
+      position: relative;
+    }
+
+    .password-input-wrap input {
+      padding-right: 42px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .password-toggle-btn:hover {
+      color: #a3ff12;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────────── -->
+  <nav class="gc-navbar">
+    <div class="gc-nav-main">
+      <div class="gc-nav-brand">
+        <a href="start.html" style="text-decoration:none;color:inherit;display:flex;align-items:center">
+          <img src="../assets/img/G2.LogoM.png" alt="Logo" width="40" height="40" style="object-fit:cover;border-radius:50%" onerror="this.style.display='none'">
+        </a>
+      </div>
+      <button class="gc-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="gc-nav-actions" id="navActions">
+        <!-- injected by JS -->
+      </div>
+    </div>
+    <div class="gc-nav-right">
+      <div class="gc-nav-end" id="navAuthActions">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <div class="collapse gc-mobile-nav" id="mobileNavMenu">
+      <div class="gc-mobile-nav-content">
+        <div class="gc-nav-actions" id="mobileNavActions"></div>
+        <div class="gc-nav-end" id="mobileAuthActions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5" id="profileContainer">
+    <div class="text-center text-white py-5">
+      <div class="spinner-border text-light"></div>
+      <p class="mt-2">Loading profile...</p>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal fade" id="passwordModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white rounded-4 p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Change Password</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="pwAlert"></div>
+          <div class="mb-3">
+            <label class="form-label">Current Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="currentPw" class="form-control" placeholder="••••••••">
+              <button type="button" class="password-toggle-btn" data-toggle-password aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="newPw" class="form-control" placeholder="Min. 6 characters">
+              <button type="button" class="password-toggle-btn" data-toggle-password aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm New Password</label>
+            <div class="password-input-wrap">
+              <input type="password" id="confirmPw" class="form-control" placeholder="Repeat new password">
+              <button type="button" class="password-toggle-btn" data-toggle-password aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary px-4" onclick="submitPasswordChange()">Update Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avatar / Photo Picker Modal -->
+  <div class="modal fade" id="avatarModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white rounded-4 p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold">Change Photo</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="avatarModalAlert"></div>
+          <button class="btn btn-outline-light w-100 mb-3" onclick="triggerAvatarUpload()">Upload Your Own Photo</button>
+          <div class="text-white-50" style="font-size:.8rem;margin-bottom:6px">Or choose a default avatar</div>
+          <div class="avatar-preset-grid" id="avatarPresetGrid"></div>
+          <div class="mt-3 d-flex gap-2 justify-content-end">
+            <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-primary px-4" id="saveAvatarBtn" onclick="saveSelectedAvatar()">Save Photo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Up / G2-Wallet Modal -->
+  <div class="modal fade" id="topupModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content bg-dark text-white rounded-4 p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="topupModalTitle">Top Up</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="topupAlert"></div>
+
+          <!-- Step 1: choose amount -->
+          <div id="topupStepAmount">
+            <label class="form-label">Choose an amount (₱)</label>
+            <div class="topup-amount-grid" id="topupAmountGrid"></div>
+            <label class="form-label">Or enter a custom amount</label>
+            <input type="number" id="customTopupAmount" class="form-control mb-3" placeholder="e.g. 250" min="1" step="1">
+          </div>
+
+          <!-- Step 2: choose payment method -->
+          <div id="topupStepMethod" class="d-none">
+            <label class="form-label mb-2">Payment Method</label>
+            <div class="payment-method-grid" id="paymentMethodGrid"></div>
+          </div>
+
+          <!-- Step 3: scan to pay + submit proof for admin verification -->
+          <div id="topupStepPay" class="d-none">
+            <div class="gcash-qr-card">
+              <div class="gcash-qr-title">Scan to Pay</div>
+              <div class="gcash-qr-box">
+                <img id="gcashQrImg" src="../assets/img/qr.jpg" alt="Payment QR code" width="200" height="200">
+              </div>
+              <div class="text-white-50 mt-2" style="font-size:.8rem">Amount: <span id="gcashQrAmount" class="text-white fw-bold">₱0.00</span></div>
+
+              <label class="form-label mt-3">Upload Receipt Image</label>
+              <input type="file" id="receiptFileInput" class="form-control" accept="image/*">
+
+              <label class="form-label mt-3">Or Enter Reference Number</label>
+              <input type="text" id="referenceNumberInput" class="form-control" placeholder="e.g., 10029301923">
+
+              <div class="gcash-verify-note mt-3">Admin verification required for external payments.</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button class="btn btn-outline-light" id="topupCancelBtn" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-outline-light d-none" id="topupBackBtn" onclick="goBackTopupStep()">Back</button>
+          <button class="btn gcash-btn px-4" id="topupPrimaryBtn" onclick="goToMethodStep()">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+
+  <div class="wallet-toast" id="walletToast">
+    <div class="wt-icon" id="walletToastIcon"></div>
+    <div>
+      <div class="wt-title" id="walletToastTitle">Deposit successful</div>
+      <div class="wt-sub" id="walletToastSub"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/auth_ui.js"></script>
+  <script>
+    let profileData = null;
+    let walletData  = null;
+    let selectedTopupAmount = null;
+    let lastKnownBalance = null;
+    let selectedPresetId = null;
+    let pendingAvatarFile = null;
+
+    // Default avatar presets — mascot logo images. Selecting one stores
+    // "preset:<id>" as the user's avatar_path on the backend.
+    const PRESET_AVATARS = [
+      
+      { id:'jett',      label:'Jett',    img:'assets/img/Default.McJett.jpg' },
+      { id:'neon',      label:'Neon',    img:'assets/img/Default.McNeon.jpg' },
+      { id:'tejo',      label:'Tejo',     img:'assets/img/Default.McTejo.jpg' },
+      { id:'omen',      label:'Omen',     img:'assets/img/Default.McOmen.jpg' },
+
+      { id:'dogGhost',  label:'Dog Ghost',     img:'assets/img/Default.Dhost.jpg' },
+      { id:'dogJackal', label:'Dog Jackal',     img:'assets/img/Default.Dockal.jpg' },
+      { id:'dogArmy',     label:'Dog Army',     img:'assets/img/Default.DogArmy.jpg' },
+      
+      { id:'catGranger',     label:'Cat Granger',     img:'assets/img/Default.Cranger.jpg' },
+      { id:'catAlucard',     label:'Cat Alucard',     img:'assets/img/Default.Calucard.jpg' },
+      { id:'catGusion',     label:'Cat Gusion',     img:'assets/img/Default.Casion.jpg' },
+    ];
+    const TOPUP_PRESETS = [100, 300, 500, 1000];
+
+    // Payment methods offered on the "Payment Method" screen. Only GCash is
+    // wired up to a working flow right now — the rest show as "Unavailable"
+    // until they're integrated on the backend.
+    const PAYMENT_METHODS = [
+      { id:'gcash',  label:'GCash',         img:'assets/img/gcash.png',  available:true  },
+      { id:'maya',   label:'Maya',          img:'assets/img/maya.png',   available:false },
+      { id:'paypal', label:'PayPal',        img:'assets/img/paypal.png', available:false },
+      { id:'bdo',    label:'Bank Transfer', img:'assets/img/bdo.png',    available:false },
+    ];
+    let selectedPaymentMethod = 'gcash';
+
+    function bindPasswordToggles() {
+      document.querySelectorAll('.password-toggle-btn').forEach(button => {
+        button.addEventListener('click', function () {
+          const wrapper = this.closest('.password-input-wrap');
+          const input = wrapper?.querySelector('input');
+          if (!input) return;
+
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          this.innerHTML = isPassword
+            ? '<i class="fa-regular fa-eye-slash"></i>'
+            : '<i class="fa-regular fa-eye"></i>';
+        });
+      });
+    }
+
+    bindPasswordToggles();
+
+    function showWalletToast(title, sub, variant) {
+      variant = variant || 'success';
+      const colors = { success:'#A3FF12', pending:'#ffffff', error:'#ffffff' };
+      const icons  = { success:'+', pending:'…', error:'!' };
+      const toast  = document.getElementById('walletToast');
+      toast.style.borderLeftColor = colors[variant];
+      document.getElementById('walletToastIcon').textContent = icons[variant];
+      document.getElementById('walletToastTitle').textContent = title;
+      document.getElementById('walletToastSub').textContent = sub || '';
+      toast.classList.add('show');
+      clearTimeout(showWalletToast._t);
+      showWalletToast._t = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    fetch('../features/auth/session_status.php')
+      .then(r => r.json())
+      .then(s => {
+        if (!s.logged_in) { window.location.href = 'login.html'; return; }
+        loadProfile();
+      });
+
+    function loadProfile() {
+      fetch('../features/profile/profile.php?action=get')
+        .then(r => r.json())
+        .then(data => { profileData = data; renderProfile(data); loadWallet(); })
+        .catch(() => {
+          document.getElementById('profileContainer').innerHTML =
+            '<div class="alert alert-danger">Failed to load profile.</div>';
+        });
+    }
+
+    function resolveAvatarUrl(avatarPath) {
+      if (!avatarPath) return null;
+      if (avatarPath.startsWith('preset:')) {
+        const id = avatarPath.slice(7);
+        const p = PRESET_AVATARS.find(a => a.id === id) || PRESET_AVATARS[0];
+        return `../${p.img}`;
+      }
+      if (avatarPath.startsWith('http://') || avatarPath.startsWith('https://') || avatarPath.startsWith('/')) {
+        return avatarPath;
+      }
+      if (avatarPath.startsWith('../') || avatarPath.startsWith('./')) {
+        return avatarPath;
+      }
+      return `../${avatarPath}`;
+    }
+
+    function getAvatarRender(avatarPath, initials) {
+      const resolvedUrl = resolveAvatarUrl(avatarPath);
+      if (avatarPath && avatarPath.startsWith('preset:')) {
+        const id = avatarPath.slice(7);
+        const p = PRESET_AVATARS.find(a => a.id === id) || PRESET_AVATARS[0];
+        return { style: '', inner: `<img src="${escAttr(resolvedUrl)}" alt="${escAttr(p.label)}" onerror="this.parentElement.textContent='${escAttr(p.label.slice(0,2).toUpperCase())}'">` };
+      }
+      if (resolvedUrl) {
+        return { style: '', inner: `<img src="${escAttr(resolvedUrl)}?v=${Date.now()}" alt="Avatar" onerror="this.parentElement.innerHTML='${initials}'">` };
+      }
+      return { style: '', inner: initials };
+    }
+
+    function renderProfile(data) {
+      const { user, stats, recent_orders } = data;
+      const isAdmin  = user.role === 'admin' || user.role === 'super_admin';
+      const joined   = new Date(user.created_at).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+      const initials = user.username.slice(0, 2).toUpperCase();
+      const avatar   = getAvatarRender(user.avatar_path, initials);
+
+      const statusColors = { pending:'status-pending', processing:'status-processing', completed:'status-completed', cancelled:'status-cancelled' };
+
+      let recentOrdersHtml = '';
+      
+      // Only show real orders - no placeholders
+      if (recent_orders && recent_orders.length > 0) {
+        recentOrdersHtml = recent_orders.map(o => {
+          const date = new Date(o.created_at).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+          return `
+            <div class="recent-order-row">
+              <div>
+                <span class="text-white fw-bold">#${o.id}</span>
+                <span class="text-white-50 ms-2" style="font-size:.8rem">${date}</span>
+              </div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="text-white-50" style="font-size:.85rem">${o.item_count} game${o.item_count != 1 ? 's' : ''}</span>
+                <span class="text-white fw-bold">₱${formatMoney(o.total_price)}</span>
+                <span class="order-status ${statusColors[o.status] || ''}">${o.status}</span>
+              </div>
+            </div>`;
+        }).join('');
+        
+        recentOrdersHtml = `<div class="recent-orders-list">${recentOrdersHtml}</div>`;
+      } else {
+        recentOrdersHtml = `
+          <div class="text-center text-white-50 py-4" style="font-size:.9rem">
+            <p>No orders yet.</p>
+            <a href="index.html" class="text-decoration-none" style="color:var(--gc-green)">Browse games →</a>
+          </div>
+        `;
+      }
+
+      // Determine role display - only show "Admin" badge, no "Player" badge
+      const roleBadge = isAdmin 
+        ? '<div class="profile-role-badge">Admin</div>' 
+        : '';
+
+      document.getElementById('profileContainer').innerHTML = `
+        <div class="profile-layout">
+          <div class="profile-sidebar">
+            <div class="profile-card">
+              <div class="profile-avatar-wrap" onclick="openAvatarPicker()" title="Click to change profile picture">
+                <div class="profile-avatar" id="profileAvatarEl" style="${avatar.style}">${avatar.inner}</div>
+                <div class="avatar-edit-hint">Change</div>
+                <div class="avatar-upload-spinner" id="avatarSpinner">
+                  <div class="spinner-border spinner-border-sm text-light"></div>
+                </div>
+              </div>
+              ${roleBadge}
+              <div class="profile-name" id="displayUsername">${escHtml(user.username)}</div>
+              <div class="profile-email" id="displayEmail">${escHtml(user.email)}</div>
+              <div class="profile-joined">Member since ${joined}</div>
+              <div id="avatarMsg" style="font-size:.75rem;min-height:18px;margin-bottom:8px"></div>
+              <div class="profile-actions">
+                <button class="btn btn-outline-light btn-sm w-100" onclick="openPasswordModal()">Change Password</button>
+                ${isAdmin ? `<a href="admin.html" class="btn btn-sm w-100 mt-2" style="background:rgba(0,200,83,.15);border:1px solid rgba(0,200,83,.25);color:var(--gc-green)">Admin Dashboard</a>` : ''}
+                <a href="../features/auth/logout.php" class="btn btn-outline-danger btn-sm w-100 mt-2">Logout</a>
+              </div>
+            </div>
+            ${!isAdmin ? `
+            <div class="wallet-mini-card">
+              <div class="wallet-mini-label">G2-Wallet Balance</div>
+              <div class="wallet-mini-balance" id="walletMiniBalance">₱ —</div>
+              <button class="btn gcash-btn btn-sm w-100" onclick="openTopUpModal()">Top Up</button>
+            </div>` : ''}
+          </div>
+
+          <div class="profile-main">
+            <div class="profile-section">
+              <h5 class="profile-section-title">Edit Profile</h5>
+              <div id="editAlert"></div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Username</label>
+                  <input type="text" id="editUsername" class="form-control" value="${escAttr(user.username)}" maxlength="50">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="editEmail" class="form-control" value="${escAttr(user.email)}">
+                </div>
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-primary px-4" onclick="saveProfile()">Save Changes</button>
+              </div>
+            </div>
+
+            ${!isAdmin ? `
+            <div class="profile-section">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="profile-section-title mb-0">Order History</h5>
+                <div class="d-flex gap-2">
+                  <a href="orders.html" class="btn btn-sm btn-outline-light">View All</a>
+                </div>
+              </div>
+              ${recentOrdersHtml}
+            </div>
+
+            <div class="profile-section stat-box-section">
+              <div class="stat-box-row">
+                <span class="stat-box-label">Total Orders</span>
+                <span class="stat-box-value">${stats.total_orders}</span>
+              </div>
+            </div>
+
+            <div class="profile-section stat-box-section">
+              <div class="stat-box-row">
+                <span class="stat-box-label">Completed</span>
+                <span class="stat-box-value" style="color:#A3FF12">${stats.completed_orders}</span>
+              </div>
+            </div>
+
+            <div class="profile-section stat-box-section">
+              <div class="stat-box-row">
+                <span class="stat-box-label">Pending</span>
+                <span class="stat-box-value" style="color:#ffffff">${stats.pending_orders}</span>
+              </div>
+            </div>
+
+            <div class="profile-section stat-box-section">
+              <div class="stat-box-row">
+                <span class="stat-box-label">Total Spent</span>
+                <span class="stat-box-value" style="color:#C8FF6A">₱${formatMoney(stats.total_spent)}</span>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="profile-section-title mb-0">G2-Wallet</h5>
+                <button class="btn btn-sm gcash-btn" onclick="openTopUpModal()">Top Up</button>
+              </div>
+              <div id="walletTxList"><p class="text-white-50 text-center py-3">Loading wallet...</p></div>
+            </div>` : `
+            <div class="profile-section">
+              <h5 class="profile-section-title mb-3">Quick Actions</h5>
+              <div class="row g-3">
+                <div class="col-sm-6"><a href="admin.html" class="quick-action-card"><div class="qa-label">Dashboard</div></a></div>
+                <div class="col-sm-6"><a href="orders.html" class="quick-action-card"><div class="qa-label">All Orders</div></a></div>
+                <div class="col-sm-6"><a href="topups.html" class="quick-action-card"><div class="qa-label">Top-ups</div></a></div>
+                <div class="col-sm-6"><a href="add.html" class="quick-action-card"><div class="qa-label">Add Game</div></a></div>
+              </div>
+            </div>`}
+          </div>
+        </div>`;
+
+      document.getElementById('avatarFileInput').addEventListener('change', handleAvatarFileSelect);
+      renderAvatarPresetGrid();
+      renderTopupAmountGrid();
+    }
+
+    /* ---------------- Avatar (upload + default presets) ---------------- */
+
+    function renderAvatarPresetGrid() {
+      const grid = document.getElementById('avatarPresetGrid');
+      if (!grid) return;
+      const current = profileData?.user?.avatar_path || '';
+      // Clear any previously selected preset
+      selectedPresetId = null;
+      
+      grid.innerHTML = PRESET_AVATARS.map(p => {
+        const isSelected = current === `preset:${p.id}`;
+        if (isSelected) selectedPresetId = p.id;
+        const fallback = escAttr(p.label.slice(0,2).toUpperCase());
+        return `<div class="avatar-preset-item ${isSelected ? 'selected' : ''}"
+                     data-preset-id="${p.id}"
+                     onclick="selectAvatarPreset('${p.id}')"
+                     title="${escAttr(p.label)}"><img src="../${p.img}" alt="${escAttr(p.label)}" onerror="this.parentElement.textContent='${fallback}'"></div>`;
+      }).join('');
+      
+      // Reset pending file when modal opens
+      pendingAvatarFile = null;
+    }
+
+    function selectAvatarPreset(presetId) {
+      selectedPresetId = presetId;
+      pendingAvatarFile = null;
+      
+      // Update UI
+      document.querySelectorAll('.avatar-preset-item').forEach(el => {
+        el.classList.toggle('selected', el.dataset.presetId === presetId);
+      });
+      
+      // Show selected state in the main avatar preview
+      const p = PRESET_AVATARS.find(a => a.id === presetId);
+      if (p) {
+        const previewEl = document.querySelector('.profile-avatar');
+        if (previewEl) {
+          previewEl.innerHTML = `<img src="../${p.img}" alt="${p.label}" onerror="this.parentElement.textContent='${p.label.slice(0,2).toUpperCase()}'">`;
+        }
+      }
+    }
+
+    function handleAvatarFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      pendingAvatarFile = file;
+      selectedPresetId = null;
+      
+      // Deselect any preset
+      document.querySelectorAll('.avatar-preset-item').forEach(el => {
+        el.classList.remove('selected');
+      });
+      
+      // Show preview
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const previewEl = document.querySelector('.profile-avatar');
+        if (previewEl) {
+          previewEl.innerHTML = `<img src="${event.target.result}" alt="Preview" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+        }
+      };
+      reader.readAsDataURL(file);
+      
+      // Show feedback
+      const alertDiv = document.getElementById('avatarModalAlert');
+      alertDiv.innerHTML = `<div class="alert-profile alert-profile-success">Photo selected! Click "Save Photo" to confirm.</div>`;
+    }
+
+    function saveSelectedAvatar() {
+      const alertDiv = document.getElementById('avatarModalAlert');
+      
+      // Check if we have a file or a preset selected
+      if (pendingAvatarFile) {
+        // Upload the file
+        const spinner = document.getElementById('avatarSpinner');
+        spinner.classList.add('active');
+        alertDiv.innerHTML = '';
+        
+        const fd = new FormData();
+        fd.append('avatar', pendingAvatarFile);
+
+        fetch('../features/profile/upload_avatar.php', { method: 'POST', body: fd })
+          .then(r => r.json())
+          .then(d => {
+            spinner.classList.remove('active');
+            if (d.success) {
+              profileData.user.avatar_path = d.avatar_path;
+              updateAvatarDisplay(d.avatar_path);
+              alertDiv.innerHTML = `<div class="alert-profile alert-profile-success">Photo updated successfully!</div>`;
+              syncNavAvatarAfterSave(d.avatar_path);
+              setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('avatarModal'))?.hide(); alertDiv.innerHTML=''; }, 1200);
+            } else {
+              alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">${escHtml(d.error)}</div>`;
+            }
+          })
+          .catch(() => {
+            spinner.classList.remove('active');
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">Upload failed. Please try again.</div>`;
+          });
+          
+      } else if (selectedPresetId) {
+        // Use preset avatar
+        const fd = new FormData();
+        fd.append('action', 'set_avatar');
+        fd.append('avatar_preset', selectedPresetId);
+
+        fetch('../features/profile/profile.php', { method: 'POST', body: fd })
+          .then(r => r.json())
+          .then(d => {
+            if (d.success) {
+              profileData.user.avatar_path = `preset:${selectedPresetId}`;
+              updateAvatarDisplay(profileData.user.avatar_path);
+              alertDiv.innerHTML = `<div class="alert-profile alert-profile-success">Avatar updated!</div>`;
+              syncNavAvatarAfterSave(profileData.user.avatar_path);
+              setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('avatarModal'))?.hide(); alertDiv.innerHTML=''; }, 1200);
+            } else {
+              alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">${escHtml(d.error)}</div>`;
+            }
+          })
+          .catch(() => {
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">Failed to update avatar.</div>`;
+          });
+      } else {
+        alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">Please select a photo or preset avatar first.</div>`;
+      }
+    }
+
+    function updateAvatarDisplay(avatarPath) {
+      const avatarEl = document.getElementById('profileAvatarEl');
+      const initials = (profileData?.user?.username || 'U').slice(0,2).toUpperCase();
+      
+      if (avatarPath && avatarPath.startsWith('preset:')) {
+        const id = avatarPath.slice(7);
+        const p = PRESET_AVATARS.find(a => a.id === id) || PRESET_AVATARS[0];
+        avatarEl.removeAttribute('style');
+        avatarEl.innerHTML = `<img src="../${p.img}" alt="${p.label}" onerror="this.parentElement.textContent='${p.label.slice(0,2).toUpperCase()}'">`;
+      } else if (avatarPath) {
+        avatarEl.removeAttribute('style');
+        avatarEl.innerHTML = `<img src="../${escAttr(avatarPath)}?v=${Date.now()}" alt="Avatar" onerror="this.parentElement.innerHTML='${initials}'">`;
+      } else {
+        avatarEl.removeAttribute('style');
+        avatarEl.innerHTML = initials;
+      }
+      
+      // Update the avatar preset grid to reflect the new selection
+      renderAvatarPresetGrid();
+    }
+
+    function openAvatarPicker() {
+      document.getElementById('avatarModalAlert').innerHTML = '';
+      pendingAvatarFile = null;
+      selectedPresetId = null;
+      renderAvatarPresetGrid();
+      // Reset file input
+      document.getElementById('avatarFileInput').value = '';
+      new bootstrap.Modal(document.getElementById('avatarModal')).show();
+    }
+
+    function triggerAvatarUpload() {
+      document.getElementById('avatarFileInput').click();
+    }
+
+    // Syncs the navbar avatar after a save. Deliberately NOT named
+    // updateNavbarAvatar — that name belongs to auth_ui.js's real function
+    // (window.updateNavbarAvatar), and a same-named top-level function
+    // declaration here would silently overwrite it on window, breaking the
+    // live navbar update.
+    function syncNavAvatarAfterSave(avatarPath) {
+      if (typeof window.updateNavbarAvatar === 'function') {
+        window.updateNavbarAvatar(avatarPath); // auth_ui.js: updates DOM + sessionStorage
+      } else if (avatarPath) {
+        sessionStorage.setItem('user_avatar', avatarPath);
+      }
+    }
+
+    /* ---------------- Edit profile ---------------- */
+
+    function saveProfile() {
+      const username = document.getElementById('editUsername').value.trim();
+      const email    = document.getElementById('editEmail').value.trim();
+      const alertDiv = document.getElementById('editAlert');
+      const fd = new FormData();
+      fd.append('action', 'update');
+      fd.append('username', username);
+      fd.append('email', email);
+
+      fetch('../features/profile/profile.php', { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(d => {
+          if (d.success) {
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-success">Profile updated successfully!</div>`;
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('displayEmail').textContent = email;
+            if (profileData?.user) { profileData.user.username = username; profileData.user.email = email; }
+            setTimeout(() => alertDiv.innerHTML = '', 3000);
+          } else {
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">${escHtml(d.error)}</div>`;
+          }
+        })
+        .catch(() => {
+          alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger">Failed to save changes.</div>`;
+        });
+    }
+
+    /* ---------------- Password ---------------- */
+
+    function openPasswordModal() {
+      document.getElementById('currentPw').value   = '';
+      document.getElementById('newPw').value       = '';
+      document.getElementById('confirmPw').value   = '';
+      document.getElementById('pwAlert').innerHTML = '';
+      new bootstrap.Modal(document.getElementById('passwordModal')).show();
+    }
+
+    function submitPasswordChange() {
+      const alertDiv = document.getElementById('pwAlert');
+      const fd = new FormData();
+      fd.append('action', 'change_password');
+      fd.append('current_password', document.getElementById('currentPw').value);
+      fd.append('new_password',     document.getElementById('newPw').value);
+      fd.append('confirm_password', document.getElementById('confirmPw').value);
+
+      fetch('../features/profile/profile.php', { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(d => {
+          if (d.success) {
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-success mb-3">Password changed!</div>`;
+            setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('passwordModal')).hide(); }, 1500);
+          } else {
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">${escHtml(d.error)}</div>`;
+          }
+        })
+        .catch(() => {
+          alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Request failed.</div>`;
+        });
+    }
+
+    /* ---------------- G2-Wallet / GCash top-up ---------------- */
+
+    function loadWallet() {
+      fetch('../features/profile/wallet.php?action=get')
+        .then(r => r.json())
+        .then(d => { walletData = d; renderWallet(d); })
+        .catch(() => {
+          const el = document.getElementById('walletMiniBalance');
+          if (el) el.textContent = '₱ 0.00';
+          const list = document.getElementById('walletTxList');
+          if (list) list.innerHTML = '<p class="text-white-50 text-center py-3">No wallet transactions yet.</p>';
+        });
+    }
+
+    function renderWallet(data, opts) {
+      opts = opts || {};
+      const balanceEl  = document.getElementById('walletMiniBalance');
+      const newBalance = parseFloat(data.balance || 0);
+      const wentUp     = lastKnownBalance !== null && newBalance > lastKnownBalance;
+
+      if (balanceEl) {
+        balanceEl.textContent = `₱ ${formatMoney(newBalance)}`;
+        if (wentUp || opts.forcePop) {
+          balanceEl.classList.remove('pop');
+          void balanceEl.offsetWidth;
+          balanceEl.classList.add('pop');
+        }
+      }
+
+      if (wentUp && !opts.silent) {
+        const diff = formatMoney(newBalance - lastKnownBalance);
+        showWalletToast('Deposit received!', `₱${diff} added — new balance ₱${formatMoney(newBalance)}`, 'success');
+      }
+
+      lastKnownBalance = newBalance;
+
+      const list = document.getElementById('walletTxList');
+      if (!list) return;
+      const txs = data.transactions || [];
+      if (txs.length === 0) {
+        list.innerHTML = '<p class="text-white-50 text-center py-3">No wallet transactions yet.</p>';
+        return;
+      }
+      list.innerHTML = txs.map(t => {
+        const date = new Date(t.created_at).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+        const isCredit = t.type === 'topup';
+        return `
+          <div class="wallet-tx-row">
+            <div>
+              <span class="text-white">${isCredit ? 'Top Up' : escHtml(t.type)}</span>
+              <span class="text-white-50 ms-2" style="font-size:.75rem">${date} · ${escHtml(t.method || '')}</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="${isCredit ? 'text-success' : 'text-white'} fw-bold">${isCredit ? '+' : '-'}₱${formatMoney(t.amount)}</span>
+              <span class="order-status ${t.status === 'completed' ? 'status-completed' : 'status-pending'}">${escHtml(t.status)}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderTopupAmountGrid() {
+      const grid = document.getElementById('topupAmountGrid');
+      if (!grid) return;
+      grid.innerHTML = TOPUP_PRESETS.map(a =>
+        `<div class="topup-amount-chip" data-amount="${a}" onclick="selectTopupAmount(${a})">₱${a}</div>`
+      ).join('');
+    }
+
+    function selectTopupAmount(amount) {
+      selectedTopupAmount = amount;
+      document.getElementById('customTopupAmount').value = '';
+      document.querySelectorAll('.topup-amount-chip').forEach(chip => {
+        chip.classList.toggle('selected', parseFloat(chip.dataset.amount) === amount);
+      });
+    }
+
+    function renderPaymentMethodGrid() {
+      const grid = document.getElementById('paymentMethodGrid');
+      if (!grid) return;
+      grid.innerHTML = PAYMENT_METHODS.map(m => {
+        const isSelected = m.available && selectedPaymentMethod === m.id;
+        const classes = ['payment-method-card'];
+        if (!m.available) classes.push('unavailable');
+        if (isSelected) classes.push('selected');
+        return `
+          <div class="${classes.join(' ')}" ${m.available ? `onclick="selectPaymentMethod('${m.id}')"` : ''}>
+            ${!m.available ? '<span class="payment-method-badge">Unavailable</span>' : ''}
+            <img src="../${m.img}" alt="${escAttr(m.label)}" class="payment-method-logo">
+            <div class="payment-method-label">${escHtml(m.label)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function selectPaymentMethod(id) {
+      const method = PAYMENT_METHODS.find(m => m.id === id);
+      if (!method || !method.available) return;
+      selectedPaymentMethod = id;
+      renderPaymentMethodGrid();
+    }
+
+    function openTopUpModal() {
+      selectedTopupAmount = null;
+      selectedPaymentMethod = 'gcash';
+      document.getElementById('topupAlert').innerHTML = '';
+      document.getElementById('customTopupAmount').value = '';
+      renderTopupAmountGrid();
+      renderPaymentMethodGrid();
+      goToAmountStep();
+      new bootstrap.Modal(document.getElementById('topupModal')).show();
+    }
+
+    function goToAmountStep() {
+      document.getElementById('topupAlert').innerHTML = '';
+      document.getElementById('topupModalTitle').textContent = 'Top Up';
+      document.getElementById('topupStepAmount').classList.remove('d-none');
+      document.getElementById('topupStepMethod').classList.add('d-none');
+      document.getElementById('topupStepPay').classList.add('d-none');
+      document.getElementById('topupCancelBtn').classList.remove('d-none');
+      document.getElementById('topupBackBtn').classList.add('d-none');
+      const primaryBtn = document.getElementById('topupPrimaryBtn');
+      primaryBtn.textContent = 'Continue';
+      primaryBtn.onclick = goToMethodStep;
+    }
+
+    function goToMethodStep() {
+      const alertDiv = document.getElementById('topupAlert');
+      const amount = getChosenAmount();
+
+      if (!amount || amount <= 0) {
+        alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Please choose or enter a valid amount.</div>`;
+        return;
+      }
+
+      alertDiv.innerHTML = '';
+      renderPaymentMethodGrid();
+      document.getElementById('topupModalTitle').textContent = 'Payment Method';
+      document.getElementById('topupStepAmount').classList.add('d-none');
+      document.getElementById('topupStepMethod').classList.remove('d-none');
+      document.getElementById('topupStepPay').classList.add('d-none');
+      document.getElementById('topupCancelBtn').classList.add('d-none');
+      document.getElementById('topupBackBtn').classList.remove('d-none');
+      const primaryBtn = document.getElementById('topupPrimaryBtn');
+      primaryBtn.textContent = 'Proceed';
+      primaryBtn.onclick = proceedToPayment;
+    }
+
+    function goBackTopupStep() {
+      const payStep = document.getElementById('topupStepPay');
+      if (!payStep.classList.contains('d-none')) {
+        goToMethodStep();
+      } else {
+        goToAmountStep();
+      }
+    }
+
+    function getChosenAmount() {
+      const customVal = parseFloat(document.getElementById('customTopupAmount').value);
+      return !isNaN(customVal) && customVal > 0 ? customVal : selectedTopupAmount;
+    }
+
+    function proceedToPayment() {
+      const alertDiv = document.getElementById('topupAlert');
+      const amount = getChosenAmount();
+
+      if (!amount || amount <= 0) {
+        alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Please choose or enter a valid amount.</div>`;
+        return;
+      }
+      if (!selectedPaymentMethod || !PAYMENT_METHODS.find(m => m.id === selectedPaymentMethod && m.available)) {
+        alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Please select an available payment method.</div>`;
+        return;
+      }
+
+      alertDiv.innerHTML = '';
+      document.getElementById('gcashQrAmount').textContent = `₱${formatMoney(amount)}`;
+      document.getElementById('receiptFileInput').value = '';
+      document.getElementById('referenceNumberInput').value = '';
+
+      document.getElementById('topupModalTitle').textContent = 'Confirm Payment';
+      document.getElementById('topupStepAmount').classList.add('d-none');
+      document.getElementById('topupStepMethod').classList.add('d-none');
+      document.getElementById('topupStepPay').classList.remove('d-none');
+      document.getElementById('topupCancelBtn').classList.add('d-none');
+      document.getElementById('topupBackBtn').classList.remove('d-none');
+      const primaryBtn = document.getElementById('topupPrimaryBtn');
+      primaryBtn.textContent = 'Submit for Verification';
+      primaryBtn.onclick = submitTopUp;
+    }
+
+    function submitTopUp() {
+      const alertDiv    = document.getElementById('topupAlert');
+      const amount      = getChosenAmount();
+      const receiptFile = document.getElementById('receiptFileInput').files[0];
+      const referenceNo = document.getElementById('referenceNumberInput').value.trim();
+
+      if (!amount || amount <= 0) {
+        alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Please choose or enter a valid amount.</div>`;
+        return;
+      }
+      if (!receiptFile && !referenceNo) {
+        alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Upload a receipt image or enter a reference number.</div>`;
+        return;
+      }
+
+      alertDiv.innerHTML = `<div class="alert-profile alert-profile-success mb-3">Submitting for verification...</div>`;
+
+      const fd = new FormData();
+      fd.append('action', 'topup');
+      fd.append('amount', amount);
+      fd.append('method', selectedPaymentMethod);
+      if (referenceNo)  fd.append('reference_no', referenceNo);
+      if (receiptFile)  fd.append('receipt', receiptFile);
+
+      fetch('../features/profile/wallet.php', { method: 'POST', body: fd })
+        .then(r => r.json())
+        .then(d => {
+          if (d.success) {
+            walletData = walletData || { balance: 0, transactions: [] };
+            walletData.transactions = walletData.transactions || [];
+            walletData.transactions.unshift({
+              id: 'TX-' + Date.now(),
+              type: 'topup',
+              amount: amount,
+              method: selectedPaymentMethod,
+              status: 'pending',
+              reference_no: referenceNo || null,
+              created_at: new Date().toISOString()
+            });
+
+            renderWallet(walletData, { silent: true });
+            showWalletToast('Submitted for verification', `₱${formatMoney(amount)} awaiting admin approval`, 'pending');
+
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-success mb-3">Submitted! An admin will verify your payment shortly.</div>`;
+            setTimeout(() => { bootstrap.Modal.getInstance(document.getElementById('topupModal')).hide(); }, 1400);
+          } else {
+            alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">${escHtml(d.error)}</div>`;
+          }
+        })
+        .catch(() => {
+          alertDiv.innerHTML = `<div class="alert-profile alert-profile-danger mb-3">Submission failed. Please try again.</div>`;
+        });
+    }
+
+    function formatMoney(amount) {
+      return Number(amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escHtml(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function escAttr(s) { return String(s??'').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  </script>
+</body>
+</html>

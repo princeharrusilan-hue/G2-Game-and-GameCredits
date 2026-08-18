@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G2 | G2 Store</title>
+  <link rel="shortcut icon" href="../assets/img/G2.LogoM.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../assets/img/game-icon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../assets/img/game-icon.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/kTcIdR+6Si53xH1b2b0L0Rhixh4USN7Z/7mFnYtHbbj2dSVQeKTt5sSxP2kmVfFv0UnmE6w6W0Zzg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="../assets/css/chatbot.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" type="image/png" href="../assets/profile.png">
+  <style>
+    body {
+      padding-top: 92px;
+      padding-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+
+  <!-- ── Navbar ──────────────────────────────────────────────────────────── -->
+  <nav class="gc-navbar">
+    <div class="gc-nav-main">
+      <div class="gc-nav-brand">
+        <a href="start.html" style="text-decoration:none;color:inherit;display:flex;align-items:center">
+          <img src="../assets/img/G2.LogoM.png" alt="Logo" width="40" height="40" style="object-fit:cover;border-radius:50%" onerror="this.style.display='none'">
+        </a>
+      </div>
+      <button class="gc-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNavMenu" aria-controls="mobileNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="gc-nav-actions" id="navActions"></div>
+    </div>
+    <div class="gc-nav-right">
+      <div class="gc-nav-end" id="navAuthActions"></div>
+    </div>
+    <div class="collapse gc-mobile-nav" id="mobileNavMenu">
+      <div class="gc-mobile-nav-content">
+        <div class="gc-nav-actions" id="mobileNavActions"></div>
+        <div class="gc-nav-end" id="mobileAuthActions"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Promo Pop-up Modal ────────────────────────────────────────────── -->
+  <div class="modal fade gc-promo-modal" id="promoModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <button type="button" class="btn-close gc-promo-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <img id="promoImage" src="../assets/img/promo.png" alt="Promo" class="promo-image">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Hero ────────────────────────────────────────────────────────────── -->
+  <div class="gc-hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badges">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:var(--gc-green)">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span>4.5</span>
+          </div>
+          <div class="hero-badge">
+            <span style="font-size:1.1em; display:inline-flex; align-items:center; gap:2px;">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:#f5b301;display:block;">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:#f5b301;display:block;">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:#f5b301;display:block;">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:#f5b301;display:block;">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;fill:#f5b301;display:block;">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </span>
+            <span>246 Reviews</span>
+          </div>
+        </div>
+        
+        <h1 class="store-title">Play Bigger, Spend Smarter, Win <span style="background: linear-gradient(135deg, var(--gc-green), var(--gc-green-2)); background-clip: text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Together</span></h1>
+        
+        <p style="color:var(--gc-text-muted); max-width:640px; margin:16px 0 24px; font-size:1rem; line-height:1.7;">Your ultimate gaming hub. Buy games, top up credits, build your library, and earn rewards by sharing with your crew. Everything you need to dominate the gaming world. All in one place.</p>
+        
+        <div class="hero-cta-group">
+          <a href="#games-search" class="btn-hero-primary">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></a>
+          <a href="how-it-works.html" class="btn-hero-secondary">How it Works?</a>
+        </div>
+        
+        <div class="hero-social-proof">
+          <div class="hero-avatars">
+            <div class="hero-avatar" style="background: linear-gradient(135deg, var(--gc-green), var(--gc-green-2));">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:#000;display:block;">
+                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z"/>
+              </svg>
+            </div>
+            <div class="hero-avatar" style="background: linear-gradient(135deg, #6EA400, var(--gc-green));">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:#000;display:block;">
+                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z"/>
+              </svg>
+            </div>
+            <div class="hero-avatar" style="background: linear-gradient(135deg, var(--gc-green-2), var(--gc-green));">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:#000;display:block;">
+                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z"/>
+              </svg>
+            </div>
+            <div class="hero-avatar" style="background: linear-gradient(135deg, #7FB300, var(--gc-green-dark));">
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:#000;display:block;">
+                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z"/>
+              </svg>
+            </div>
+          </div>
+          <span style="color:var(--gc-text-muted); font-size:0.9rem;">1k Active<br>Clients</span>
+        </div>
+      </div>
+      
+      <div class="hero-right">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-split">
+            <div class="hero-image-split-left">
+              <img src="../assets/img/Nahida_Genshin.png" alt="Nahida - G2 Gaming" onerror="this.src='../assets/profile.png'">
+            </div>
+            <div class="hero-image-split-right">
+              <img src="../assets/img/alhaitham.png" alt="Al Haitham - G2 Gaming" onerror="this.src='../assets/profile.png'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+ <!-- ── Carousel ────────────────────────────────────────────────────────────── -->
+  <div class="hero-carousel-shell py-4 mb-5">
+    <div class="hero-carousel-viewport position-relative overflow-hidden shadow" style="background:#111; min-height:280px;">
+      <button type="button" class="hero-carousel-nav hero-carousel-nav-prev" id="heroPrevBtn" aria-label="Previous slide">‹</button>
+      <div id="heroCarousel" class="d-flex transition" style="transition: transform 0.6s ease;">
+        <div class="w-100 flex-shrink-0">
+          <img src="../assets/uploads/game-promos/game-promo-1.png" alt="Promo1" class="hero-carousel-image">
+        </div>
+        <div class="w-100 flex-shrink-0">
+          <img src="../assets/uploads/game-promos/game-promo-2.png" alt="Promo2" class="hero-carousel-image">
+        </div>
+        <div class="w-100 flex-shrink-0">
+          <img src="../assets/uploads/game-promos/game-promo-3.jpg" alt="Promo3" class="hero-carousel-image">
+        </div>
+        <div class="w-100 flex-shrink-0">
+          <img src="../assets/uploads/game-promos/game-promo-4.jpg" alt="Promo4" class="hero-carousel-image">
+        </div>
+        <div class="w-100 flex-shrink-0">
+          <img src="../assets/uploads/game-promos/game-promo-5.jpg" alt="Promo5" class="hero-carousel-image">
+        </div>
+      </div>
+      <button type="button" class="hero-carousel-nav hero-carousel-nav-next" id="heroNextBtn" aria-label="Next slide">›</button>
+      <div class="position-absolute bottom-0 start-50 translate-middle-x mb-3 d-flex gap-2" id="carouselIndicators"></div>
+    </div>
+  </div>
+
+  <!-- ── Game Grid ────────────────────────────────────────────────────────── -->
+  <div class="container pb-3">
+    <div id="games-search" class="gc-search-shell">
+      <div class="gc-search-input-wrapper">
+        <svg class="gc-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="text" id="searchInput" class="gc-search-input" placeholder="Search games by title..." aria-label="Search games">
+      </div>
+    </div>
+  </div>
+
+  <div class="container pb-5">
+    <div id="game-cards-container">
+      <div class="row g-3">
+        <div class="col-12 text-center text-white py-5">
+          <div class="spinner-border text-light" role="status"></div>
+          <p class="mt-2">Loading games...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="gc-footer">
+    <div class="container py-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-3 col-md-6">
+          <a href="#" class="gc-footer-brand">
+            <span class="gc-footer-logo"><img src="../assets/img/G2.LogoM.png" alt="G2" width="55px"></span>
+            
+          </a>
+          <p class="gc-footer-text">Your complete gaming platform. Browse and buy games, manage your library, track orders, write reviews, and earn affiliate rewards. One account. Infinite possibilities.</p>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h6 class="gc-footer-title">Call us</h6>
+          <a href="#" class="gc-footer-link">+1 (555) 012-3456</a>
+          <h6 class="gc-footer-title mt-3">Mail us</h6>
+          <a href="#" class="gc-footer-link">support@g2.com</a>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h6 class="gc-footer-title">Socials</h6>
+          <div class="gc-footer-links gc-footer-socials">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 22v-9h3l.4-3.5h-3.4V3.9c0-1 .3-1.7 1.7-1.7H18V.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2V9.5H8.2V13h3.4v9h2Z" fill="currentColor"/>
+              </svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.9 2H22l-6.8 7.8L23.4 22h-6.2l-4.8-6.2L6.7 22H3.6l7.2-8.3L.6 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.2L6.2 4H4.9l13 16Z" fill="currentColor"/>
+              </svg>
+              <span>Twitter</span>
+            </a>
+            <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5.7 2 3 4.7v14.6h4.8v2.3l2.7-2.3h4.3l5.8-5.8V2H5.7Zm13.2 9.5-3.2 3.2H12l-2.8 2.4v-2.4H6.8V3.9h12.1v7.6Zm-3.2-3.8h-1.4v4.3h1.4V7.7Zm-3.8 0H10.5v4.3h1.4V7.7Z" fill="currentColor"/>
+              </svg>
+              <span>Twitch</span>
+            </a>
+            <a href="https://discordapp.com/" target="_blank" rel="noopener noreferrer" class="gc-footer-link">
+              <svg class="gc-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.7 5.2A17.9 17.9 0 0 0 15.6 3.8l-.2.4a16.3 16.3 0 0 1 4.3 2.1 15.7 15.7 0 0 0-8.9-.1A16.1 16.1 0 0 0 8.6 4.2l-.2-.4a17.9 17.9 0 0 0-4.1 1.4C2 8.3 1.2 11.4 1.5 14.4a17.8 17.8 0 0 0 5.4 2.8l.5-.8a14.2 14.2 0 0 1-2.5-1.2l.2-.1c.2 0 .3 0 .5.1 4.2 1.9 8.7 1.9 12.8 0 .2-.1.3-.1.5-.1l.2.1a14.2 14.2 0 0 1-2.5 1.2l.5.8a17.8 17.8 0 0 0 5.4-2.8c.4-3.1-.3-6.2-2.2-9.2ZM8.8 13.3c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z" fill="currentColor"/>
+              </svg>
+              <span>Discord</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+          <h6 class="gc-footer-title">Quick links</h6>
+          <div class="gc-footer-links">
+            <a href="index.html" class="gc-footer-link">Home</a>
+            <a href="teams.html" class="gc-footer-link">Teams</a>
+            <a href="reviews.html" class="gc-footer-link">Reviews</a>
+            <a href="how-it-works.html" class="gc-footer-link">How It Works</a>
+            <a href="affiliate.html" class="gc-footer-link">Affiliate</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="gc-footer-bottom">
+        <span>© 2026 G2. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── Floating Add Button (admin only) ─────────────────────────────────── -->
+  <button class="floating-btn" id="addGameBtn" onclick="location.href='../HTML/add.html'" style="display:none">
+    + Add Game
+  </button>
+
+  <!-- ── Edit/View Modal ──────────────────────────────────────────────────── -->
+  <div class="modal fade" id="editGameModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content p-4 bg-dark text-white rounded-4 shadow-lg">
+        <div class="modal-header border-0">
+          <h5 class="modal-title fw-bold" id="editGameModalLabel">Game Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Admin edit form -->
+          <form id="editGameForm" class="row g-3" style="display:none">
+            <div class="col-md-6">
+              <label class="form-label">Game Title</label>
+              <input type="text" id="editGameTitle" class="form-control form-control-lg">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Genre</label>
+              <input type="text" id="editGameGenre" class="form-control form-control-lg">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Price (₱)</label>
+              <input type="number" id="editGamePrice" step="0.01" class="form-control form-control-lg">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Image URL</label>
+              <input type="text" id="editGameImageUrl" class="form-control form-control-lg">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              <textarea id="editGameDescription" class="form-control form-control-lg" rows="4"></textarea>
+            </div>
+          </form>
+
+          <!-- User view (read-only) -->
+          <div id="userViewSection" style="display:none">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <img id="viewGameImage" src="" class="img-fluid rounded-3" alt="">
+              </div>
+              <div class="col-md-7">
+                <h4 id="viewGameTitle" class="text-white fw-bold"></h4>
+                <span id="viewGameGenre" class="genre-tag mb-3 d-inline-block"></span>
+                <p id="viewGameDesc" class="text-white-50 mt-2" style="font-size:.9rem"></p>
+                <div class="mt-3">
+                  <span id="viewGamePrice" class="price-badge fs-5"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 d-flex justify-content-between">
+          <!-- Admin buttons -->
+          <div id="adminModalBtns" style="display:none">
+            <button type="button" class="btn btn-success px-4 me-2" onclick="saveEdit()">Save</button>
+            <button type="button" class="btn btn-outline-light px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+          <!-- User buttons -->
+          <div id="userModalBtns" style="display:none">
+            <button type="button" class="btn btn-outline-light px-4" data-bs-dismiss="modal">Close</button>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-danger px-4" id="deleteGameBtn" onclick="deleteGame()" style="display:none">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-icon" id="chatIcon">
+    <img src="../assets/img/g2.png">
+</div>
+
+<div class="chat-container" id="chatBox">
+
+    <div class="chat-header" id="chatHeader">
+
+        <button
+            type="button"
+            id="backBtn"
+            class="back-btn"
+            onclick="goBack()">
+            ←
+        </button>
+
+        <div class="menu-container">
+
+            <button
+                type="button"
+                class="menu-btn"
+                onclick="toggleMenu()">
+                ⋮
+            </button>
+
+            <div id="chatMenu" class="chat-menu">
+
+                <button
+                    type="button"
+                    onclick="newChat()">
+                    New Chat
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="chat-body" id="chatBody">
+
+        <div class="intro-section" id="introSection">
+
+            <div class="intro-row">
+
+                <p id="pageTitle"></p>
+
+            </div>
+
+        </div>
+
+        <div class="option-section" id="mainOptions"></div>
+
+        <div id="seededContent"></div>
+
+        <div id="messages"></div>
+
+    </div>
+
+    <div class="chat-footer">
+
+        <input
+            type="text"
+            id="userInput"
+            autocomplete="off"
+            placeholder="Please type your concern...">
+
+    </div>
+
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/fetch_games.js"></script>
+  <script src="../assets/js/scripts.js"></script>
+  <script src="../assets/js/auth_ui.js"></script>
+  <script src="../assets/js/chatbot.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const promoModal = new bootstrap.Modal(document.getElementById('promoModal'));
+    const promoModalStateKey = 'gameCenterPromoModalShown';
+    const homeTransitionKey = 'gc-home-transition';
+
+    if (sessionStorage.getItem(homeTransitionKey) === '1') {
+      document.body.classList.add('gc-home-transition');
+      sessionStorage.removeItem(homeTransitionKey);
+    }
+
+    if (!sessionStorage.getItem(promoModalStateKey)) {
+      setTimeout(function() {
+        promoModal.show();
+        sessionStorage.setItem(promoModalStateKey, 'true');
+      }, 800);
+    }
+
+    const carousel = document.getElementById('heroCarousel');
+    const indicators = document.getElementById('carouselIndicators');
+    const prevBtn = document.getElementById('heroPrevBtn');
+    const nextBtn = document.getElementById('heroNextBtn');
+    const slides = Array.from(carousel.children);
+    let currentIndex = 0;
+    let intervalId;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'btn btn-sm rounded-circle p-0 ' + (index === 0 ? 'btn-light' : 'btn-outline-light');
+      dot.style.width = '12px';
+      dot.style.height = '12px';
+      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+      dot.addEventListener('click', () => goToSlide(index));
+      indicators.appendChild(dot);
+    });
+
+    function updateCarousel() {
+      const offset = -currentIndex * 100;
+      carousel.style.transform = `translateX(${offset}%)`;
+      Array.from(indicators.children).forEach((dot, index) => {
+        dot.className = 'btn btn-sm rounded-circle p-0 ' + (index === currentIndex ? 'btn-light' : 'btn-outline-light');
+        dot.style.width = '12px';
+        dot.style.height = '12px';
+      });
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateCarousel();
+      resetAutoPlay();
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateCarousel();
+    }
+
+    function resetAutoPlay() {
+      clearInterval(intervalId);
+      intervalId = setInterval(nextSlide, 5000);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+
+    updateCarousel();
+    resetAutoPlay();
+  });
+</script>
+
+</body>
+</html>
