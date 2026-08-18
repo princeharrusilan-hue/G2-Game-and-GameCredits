@@ -1,0 +1,846 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Admin Dashboard — Enhanced Table Styling
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── Admin Dashboard Layout ─────────────────────────────────────────────── */
+.admin-dashboard {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-intro {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ── Dashboard Panel ────────────────────────────────────────────────────── */
+.dashboard-panel {
+  background: rgba(10, 12, 13, 0.95);
+  border: 1px solid rgba(163, 255, 18, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.3s ease;
+}
+.dashboard-panel:hover {
+  border-color: rgba(163, 255, 18, 0.25);
+}
+
+/* ── Enhanced Users Table ──────────────────────────────────────────────── */
+.orders-table-wrap.users-table-wrap {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.users-table thead {
+  background: linear-gradient(180deg, rgba(163, 255, 18, 0.15) 0%, rgba(10, 12, 13, 0.95) 100%);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.users-table th {
+  padding: 18px 22px;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 2px solid rgba(163, 255, 18, 0.2);
+  white-space: nowrap;
+  background: inherit;
+}
+
+.users-table th:nth-child(3) {
+  text-align: center;
+}
+
+.users-table th:nth-child(5) {
+  text-align: right;
+}
+
+.users-table td {
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(163, 255, 18, 0.08);
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+.users-table tbody tr {
+  transition: all 0.25s ease;
+  background: rgba(10, 12, 13, 0.95);
+}
+
+.users-table tbody tr:hover {
+  background: rgba(163, 255, 18, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(163, 255, 18, 0.12);
+}
+
+.users-table tbody tr:hover td {
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.users-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── User Cell Styling ─────────────────────────────────────────────────── */
+.user-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user-mini-avatar-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(163, 255, 18, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(163, 255, 18, 0.16);
+}
+
+.user-mini-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.user-mini-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gc-green);
+  background: rgba(163, 255, 18, 0.12);
+}
+
+.user-cell > div:last-child {
+  flex: 1;
+}
+
+.user-cell div {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+.user-cell small {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 3px;
+}
+
+/* ── Role Badge Styling ────────────────────────────────────────────────── */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  letter-spacing: 0.4px;
+}
+
+.role-admin {
+  background: rgba(163, 255, 18, 0.18);
+  color: var(--gc-green);
+  border: 1px solid rgba(163, 255, 18, 0.3);
+}
+
+.role-admin:hover {
+  background: rgba(163, 255, 18, 0.25);
+  border-color: rgba(163, 255, 18, 0.5);
+  box-shadow: 0 0 16px rgba(163, 255, 18, 0.2);
+}
+
+.role-user {
+  background: rgba(100, 150, 255, 0.12);
+  color: #6496ff;
+  border: 1px solid rgba(100, 150, 255, 0.25);
+}
+
+.role-user:hover {
+  background: rgba(100, 150, 255, 0.18);
+  border-color: rgba(100, 150, 255, 0.4);
+  box-shadow: 0 0 16px rgba(100, 150, 255, 0.15);
+}
+
+.role-badge i {
+  color: currentColor !important;
+  font-size: 0.9em;
+}
+
+/* ── Role Select Dropdown ──────────────────────────────────────────────── */
+.role-select-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+}
+
+.role-select-cell .form-select-sm {
+  background: rgba(163, 255, 18, 0.08);
+  border: 1px solid rgba(163, 255, 18, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  max-width: 140px;
+}
+
+.role-select-cell .form-select-sm:hover {
+  background: rgba(163, 255, 18, 0.12);
+  border-color: rgba(163, 255, 18, 0.35);
+}
+
+.role-select-cell .form-select-sm:focus {
+  background: rgba(163, 255, 18, 0.12);
+  border-color: rgba(163, 255, 18, 0.5);
+  box-shadow: 0 0 0 3px rgba(163, 255, 18, 0.1);
+  outline: none;
+}
+
+.role-select-cell .form-select-sm option {
+  background: #0f1510;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ── Action Buttons ────────────────────────────────────────────────────── */
+.user-actions-cell {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-user-action {
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(163, 255, 18, 0.2);
+  background: rgba(163, 255, 18, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-user-action:hover {
+  background: rgba(163, 255, 18, 0.16);
+  border-color: rgba(163, 255, 18, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(163, 255, 18, 0.15);
+}
+
+.btn-user-delete {
+  border-color: rgba(231, 76, 60, 0.2);
+  background: rgba(231, 76, 60, 0.08);
+  color: #ff8f8f;
+}
+
+.btn-user-delete:hover {
+  background: rgba(231, 76, 60, 0.15);
+  border-color: rgba(231, 76, 60, 0.4);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.15);
+}
+
+/* ── Email Column ──────────────────────────────────────────────────────── */
+.users-table td:nth-child(2) {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9rem;
+}
+
+/* ── Joined Date Column ────────────────────────────────────────────────── */
+.users-table td:nth-child(4) {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+}
+
+/* ── User Row Hover ────────────────────────────────────────────────────── */
+.user-row-clickable {
+  cursor: pointer;
+}
+
+.user-row-clickable:hover td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+
+.user-row-clickable:hover td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+/* ── Responsive Design ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .users-table {
+    min-width: 600px;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+  }
+
+  .user-cell {
+    gap: 10px;
+  }
+
+  .user-mini-avatar-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .role-select-cell {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .role-select-cell .form-select-sm {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .user-actions-cell {
+    flex-direction: column;
+  }
+
+  .btn-user-action {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .users-table,
+  .orders-table {
+    min-width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .users-table th,
+  .users-table td {
+    padding: 12px 14px;
+  }
+
+  .user-cell {
+    gap: 8px;
+  }
+
+  .user-cell > div:last-child {
+    display: none;
+  }
+
+  .user-mini-initials {
+    font-size: 0.75rem;
+  }
+}
+
+/* ── Animation for table rows ──────────────────────────────────────────── */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.users-table tbody tr {
+  animation: slideIn 0.3s ease-out backwards;
+}
+
+.users-table tbody tr:nth-child(1) { animation-delay: 0s; }
+.users-table tbody tr:nth-child(2) { animation-delay: 0.05s; }
+.users-table tbody tr:nth-child(3) { animation-delay: 0.1s; }
+.users-table tbody tr:nth-child(4) { animation-delay: 0.15s; }
+.users-table tbody tr:nth-child(5) { animation-delay: 0.2s; }
+
+/* ── Orders Table Animations ──────────────────────────────────────────── */
+.orders-data-table tbody tr {
+  animation: slideIn 0.3s ease-out backwards;
+}
+
+.orders-data-table tbody tr:nth-child(1) { animation-delay: 0s; }
+.orders-data-table tbody tr:nth-child(2) { animation-delay: 0.05s; }
+.orders-data-table tbody tr:nth-child(3) { animation-delay: 0.1s; }
+.orders-data-table tbody tr:nth-child(4) { animation-delay: 0.15s; }
+.orders-data-table tbody tr:nth-child(5) { animation-delay: 0.2s; }
+.orders-data-table tbody tr:nth-child(6) { animation-delay: 0.25s; }
+.orders-data-table tbody tr:nth-child(7) { animation-delay: 0.3s; }
+
+/* ── Topups Table Animations ──────────────────────────────────────────── */
+.topups-data-table tbody tr {
+  animation: slideIn 0.3s ease-out backwards;
+}
+
+.topups-data-table tbody tr:nth-child(1) { animation-delay: 0s; }
+.topups-data-table tbody tr:nth-child(2) { animation-delay: 0.05s; }
+.topups-data-table tbody tr:nth-child(3) { animation-delay: 0.1s; }
+.topups-data-table tbody tr:nth-child(4) { animation-delay: 0.15s; }
+.topups-data-table tbody tr:nth-child(5) { animation-delay: 0.2s; }
+
+/* ── Stats Cards ────────────────────────────────────────────────────── */
+.stat-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 245, 245, 0.95) 100%);
+  border: 1px solid rgba(163, 255, 18, 0.15);
+  border-radius: 20px;
+  padding: 28px 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card:hover {
+  border-color: rgba(163, 255, 18, 0.35);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(163, 255, 18, 0.15);
+}
+
+.stat-icon {
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.stat-val {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #000000 !important;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #333333 !important;
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 600;
+}
+
+/* Ensure icons inside light stat cards are dark for contrast */
+.stat-card .stat-icon,
+.stat-card .stat-icon i {
+  color: rgba(10, 10, 10, 0.85) !important;
+  filter: drop-shadow(0 2px 2px rgba(255, 255, 255, 0.8));
+}
+
+/* ── Revenue Chart ─────────────────────────────────────────────────── */
+#revenueChart {
+  max-height: 300px;
+}
+
+/* ── Admin Tabs Enhancement ──────────────────────────────────────────── */
+.gc-tabs .nav-link.active {
+  background: rgba(163, 255, 18, 0.15) !important;
+  color: var(--gc-green) !important;
+  border-bottom: 3px solid var(--gc-green) !important;
+  box-shadow: 0 4px 12px rgba(163, 255, 18, 0.1) !important;
+}
+
+.gc-tabs .nav-link {
+  position: relative;
+}
+
+.gc-tabs .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--gc-green);
+  transition: width 0.3s ease;
+}
+
+.gc-tabs .nav-link:hover::after {
+  width: 30%;
+}
+
+.gc-tabs .nav-link.active::after {
+  width: 100%;
+}
+
+/* ── Orders Table Enhancements ─────────────────────────────────────────── */
+.orders-table-enhanced {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+.orders-data-table th {
+  padding: 18px 22px;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 2px solid rgba(163, 255, 18, 0.2);
+  white-space: nowrap;
+}
+
+.orders-data-table td {
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(163, 255, 18, 0.08);
+  vertical-align: middle;
+}
+
+.order-row {
+  transition: all 0.25s ease;
+}
+
+.order-row:hover {
+  background: rgba(163, 255, 18, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(163, 255, 18, 0.12);
+}
+
+.order-id-cell {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.customer-cell .user-cell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.customer-cell .user-cell > div:last-child {
+  flex: 1;
+}
+
+.customer-cell .user-cell div {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+.customer-cell .user-cell small {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 3px;
+}
+
+.date-cell {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+}
+
+.items-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(163, 255, 18, 0.15);
+  border: 1px solid rgba(163, 255, 18, 0.25);
+  color: var(--gc-green);
+  font-weight: 700;
+  font-size: 0.85rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.order-item-summary {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.total-cell {
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.status-cell {
+  text-align: center;
+}
+
+.action-cell {
+  text-align: right;
+}
+
+.btn-order-detail {
+  background: rgba(163, 255, 18, 0.08);
+  border: 1px solid rgba(163, 255, 18, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-order-detail:hover {
+  background: rgba(163, 255, 18, 0.16);
+  border-color: rgba(163, 255, 18, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(163, 255, 18, 0.15);
+}
+
+/* ── Topups Table Enhancements ─────────────────────────────────────────── */
+.topups-table-enhanced {
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+}
+
+.topups-data-table th {
+  padding: 18px 22px;
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255, 255, 255, 0.75);
+  border-bottom: 2px solid rgba(163, 255, 18, 0.2);
+  white-space: nowrap;
+}
+
+.topups-data-table td {
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(163, 255, 18, 0.08);
+  vertical-align: middle;
+}
+
+.topup-row {
+  transition: all 0.25s ease;
+}
+
+.topup-row:hover {
+  background: rgba(163, 255, 18, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(163, 255, 18, 0.12);
+}
+
+.topup-id-cell {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.topup-user-cell {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.user-name-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topup-amount-cell {
+  color: #4ade80;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.topup-method-cell,
+.topup-ref-cell,
+.topup-date-cell {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+}
+
+.ref-code {
+  background: rgba(163, 255, 18, 0.08);
+  color: rgba(163, 255, 18, 0.9);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: 'SF Mono', 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.topup-receipt-cell {
+  text-align: center;
+}
+
+.btn-receipt-view {
+  background: rgba(163, 255, 18, 0.08);
+  border: 1px solid rgba(163, 255, 18, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-receipt-view:hover {
+  background: rgba(163, 255, 18, 0.16);
+  border-color: rgba(163, 255, 18, 0.4);
+  box-shadow: 0 4px 12px rgba(163, 255, 18, 0.15);
+}
+
+.topup-status-cell {
+  text-align: center;
+}
+
+.topup-action-cell {
+  text-align: center;
+}
+
+.topup-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-topup-approve,
+.btn-topup-reject {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-topup-approve {
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.btn-topup-approve:hover {
+  background: rgba(74, 222, 128, 0.25);
+  border-color: rgba(74, 222, 128, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.15);
+}
+
+.btn-topup-reject {
+  background: rgba(231, 76, 60, 0.12);
+  color: #ff8f8f;
+  border-color: rgba(231, 76, 60, 0.25);
+}
+
+.btn-topup-reject:hover {
+  background: rgba(231, 76, 60, 0.2);
+  border-color: rgba(231, 76, 60, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.15);
+}
+
+.action-badge {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.action-badge.completed {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.text-muted {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Responsive for Tables ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .orders-data-table,
+  .topups-data-table {
+    font-size: 0.85rem;
+  }
+
+  .orders-data-table th,
+  .orders-data-table td,
+  .topups-data-table th,
+  .topups-data-table td {
+    padding: 14px 16px;
+  }
+
+  .item-count-badge {
+    width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+  }
+
+  .topup-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn-topup-approve,
+  .btn-topup-reject {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .orders-data-table,
+  .topups-data-table {
+    font-size: 0.8rem;
+  }
+
+  .orders-data-table th,
+  .orders-data-table td,
+  .topups-data-table th,
+  .topups-data-table td {
+    padding: 12px 14px;
+  }
+
+  .order-item-summary {
+    max-width: 120px;
+  }
+
+  .ref-code {
+    font-size: 0.7rem;
+  }
+}
