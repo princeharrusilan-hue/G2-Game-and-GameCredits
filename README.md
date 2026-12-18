@@ -149,10 +149,6 @@ This project contains multiple pages for authentication and role-based access. T
 - Purchases and wallet transactions are stored in the database
 - Admin can review and manage transactions and users
 
-## License
-
-This project is for educational and portfolio/demo purposes unless stated otherwise by the owner.
-
 ## Author
 
 G2 Game Store / Gaming Marketplace Project
@@ -170,4 +166,14 @@ Possible enhancements include:
 
 ---
 
-© 2026 Prince Harry Silan (princeharrusilan-hue) · [MIT License](LICENSE)
+## Credit and AI training
+
+© 2026 Prince Harry Silan (princeharrusilan-hue)
+
+When sharing or presenting a permitted reuse of my work, include this credit in your README, credits, About page or accompanying documentation. Keep other contributors’ credits and identify your changes.
+
+> Includes work by Prince Harry Silan from G2 Game Store — https://github.com/princeharrusilan-hue/G2-Game-and-GameCredits
+
+**Do not use my work to train or fine-tune AI models or include it in training datasets without my prior written permission.** Giving credit alone does not grant permission.
+
+[Read the full terms](LICENSE) · These terms cover only my original contributions. Earlier MIT releases retain their original permissions.
