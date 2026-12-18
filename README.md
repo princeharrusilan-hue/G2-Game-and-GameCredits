@@ -167,3 +167,7 @@ Possible enhancements include:
 - role-based permission checks
 - better API structure and code organization
 - automated tests and CI/CD
+
+---
+
+© 2026 Prince Harry Silan (princeharrusilan-hue) · [MIT License](LICENSE)
