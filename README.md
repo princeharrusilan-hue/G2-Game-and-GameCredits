@@ -1,4 +1,7 @@
 # G2-Game-and-GameCredits
+
+[![Sponsor via GCash](https://raw.githubusercontent.com/princeharrusilan-hue/Chestpenser/main/docs/sponsor.svg)](https://github.com/princeharrusilan-hue/Chestpenser/blob/main/SPONSOR.md)
+
 A responsive web application designed for seamless game credit transactions and gaming event coordination. Built using a robust stack of HTML, CSS, Bootstrap, JavaScript, PHP, and MySQL, this platform provides a secure and efficient way to manage top-ups and real-time updates for popular games
 
 ## Website screenshots
